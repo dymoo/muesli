@@ -1,0 +1,13 @@
+Muesli
+Copyright 2026 Dylan Moore
+
+Muesli's original code is licensed under the Apache License, Version 2.0.
+
+The vendored anti-slop lint rules are distributed under the MIT License.
+Copyright (c) 2026 Dillon Mulroy. See tools/oxlint/anti-slop/LICENSE.
+The ESLint Stylistic code retains its original notices and license in
+tools/oxlint/anti-slop/vendor/eslint-stylistic/LICENSE.
+
+Muesli uses FluidAudio under the Apache License, Version 2.0.
+External dependencies and separately downloaded speech and diarization
+models remain subject to their respective licenses.

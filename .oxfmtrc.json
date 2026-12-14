@@ -1,0 +1,17 @@
+{
+  "printWidth": 110,
+  "experimentalSortImports": {},
+  "ignorePatterns": [
+    ".claude/**",
+    ".agents/**",
+    ".build/**",
+    "dist/**",
+    "dist-worker/**",
+    "tools/oxlint/anti-slop/**",
+    "apps/worker/build/**",
+    "apps/worker/.react-router/**",
+    "apps/worker/.wrangler/**",
+    "**/worker-configuration.d.ts",
+    "pnpm-lock.yaml"
+  ]
+}

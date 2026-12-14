@@ -1,0 +1,19 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.{ts,tsx,cjs,mjs,json,jsonc,md,yml,yaml}"
+      run: pnpm oxfmt --check {staged_files}
+    - name: lint
+      glob: "*.{ts,tsx}"
+      exclude:
+        - "apps/worker/app/components/ui/**"
+        - "tools/oxlint/anti-slop/**"
+      run: pnpm oxlint --type-aware --deny-warnings {staged_files}
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: pnpm typecheck
+    - name: boundaries
+      run: pnpm boundaries

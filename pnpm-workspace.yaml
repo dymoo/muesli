@@ -1,0 +1,32 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain delay: never resolve a version published less than 3 days ago.
+minimumReleaseAge: 4320
+
+# Pin the Effect family and shared tooling together in one catalog.
+catalog:
+  effect: 4.2.1
+  "@effect/vitest": 4.2.1
+  effect-cf: 0.59.0
+  "@cloudflare/vite-plugin": 1.72.1
+  "@cloudflare/vitest-plugin": 1.11.1
+  "@cloudflare/workers-types": 5.20261207.1
+  "@react-router/dev": 7.18.7
+  react-router: 7.18.7
+  react: 19.3.1
+  react-dom: 19.3.1
+  "@types/react": 19.3.3
+  "@types/react-dom": 19.3.0
+  tailwindcss: 4.3.5
+  "@tailwindcss/vite": 4.3.5
+  vite: 8.4.2
+  vitest: 5.1.2
+  wrangler: 4.172.1
+
+allowBuilds:
+  "@swc/core": true
+  esbuild: true
+  lefthook: true
+  workerd: true

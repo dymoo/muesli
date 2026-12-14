@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["tools/oxlint/anti-slop/**", "tools/oxlint/project/**", "bridge/**", "scripts/**"],
+  "ignoreDependencies": [
+    "@cloudflare/workers-types",
+    "@effect/language-service",
+    "@swc/core",
+    "shadcn",
+    "tailwindcss",
+    "tw-animate-css"
+  ],
+  "ignoreBinaries": ["swift", "swiftc"],
+  "workspaces": {
+    ".": {},
+    "packages/domain": {
+      "entry": ["src/index.ts", "src/*/index.ts", "test/**/*.test.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts"]
+    },
+    "apps/worker": {
+      "entry": ["src/runtime/worker.ts", "local/main.tsx", "test/**/*.{test,spec}.{ts,tsx}"],
+      "project": ["src/**/*.ts", "app/**/*.{ts,tsx}", "local/**/*.{ts,tsx}", "test/**/*.{ts,tsx}"]
+    }
+  },
+  "ignoreIssues": {
+    "apps/worker/app/components/ui/**": ["exports"]
+  }
+}

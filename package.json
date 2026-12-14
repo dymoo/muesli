@@ -1,0 +1,41 @@
+{
+  "name": "muesli",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "prepare": "effect-tsgo patch --typescript --oxlint",
+    "types": "pnpm --filter @muesli/worker types",
+    "format": "pnpm types && oxfmt . && oxlint --type-aware --fix . && xcrun swift-format format -irp Sources Tests",
+    "format:ts": "pnpm types && oxfmt . && oxlint --type-aware --fix .",
+    "typecheck": "tsc -b && tsc -p apps/worker",
+    "lint": "oxlint --type-aware --deny-warnings .",
+    "boundaries": "depcruise packages/domain/src apps/worker/src apps/worker/app",
+    "deadcode": "knip",
+    "build:worker": "pnpm --filter @muesli/worker build",
+    "test:ts": "vitest run",
+    "check-worker": "pnpm types && oxfmt --check . && pnpm typecheck && pnpm lint && pnpm boundaries && pnpm deadcode && pnpm build:worker && pnpm test:ts && node bridge/test.mjs && pnpm --filter @muesli/worker exec wrangler deploy --dry-run --config build/server/wrangler.json",
+    "check-all": "mkdir -p .build && swiftc -O -parse-as-library -D MUESLI_LOOKUP Sources/Muesli/Services/Retrieval.swift -o .build/MuesliLookup && pnpm check-worker && swift test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "catalog:",
+    "@effect/tsgo": "0.76.2",
+    "@effect/vitest": "catalog:",
+    "@oxlint/plugins": "1.97.0",
+    "@swc/core": "1.16.30",
+    "@types/node": "26.6.11",
+    "dependency-cruiser": "18.9.1",
+    "effect": "catalog:",
+    "knip": "6.54.0",
+    "lefthook": "2.3.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.4.1"
+}

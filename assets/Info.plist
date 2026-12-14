@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Muesli</string>
+<key>CFBundleDisplayName</key><string>Muesli</string>
+<key>CFBundleExecutable</key><string>Muesli</string>
+<key>CFBundleIdentifier</key><string>com.github.dymoo.muesli</string>
+<key>CFBundleIconFile</key><string>Muesli.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>NSMicrophoneUsageDescription</key><string>Transcribe your microphone during meetings you start.</string>
+<key>NSAudioCaptureUsageDescription</key><string>Separate and transcribe remote meeting speakers on this Mac.</string>
+<key>NSScreenCaptureUsageDescription</key><string>Receive system audio and take snapshots of a browser window you choose.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Transcribe speech locally during a meeting.</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>List upcoming events so you can start a meeting note. Muesli does not change events.</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>
